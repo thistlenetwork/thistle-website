@@ -369,11 +369,21 @@ p { margin: 0; }
 .site-footer .fine { align-items: center; }
 .event .status .spaces { display: block; margin-top: 6px; font-size: .85rem; font-weight: 600; color: var(--green); text-align: center; }
 
-/* Zite form popup on phones: Zite leaves a 40px gap above the form where our header shows through, puts its X over
-   the Register button, and sizes to 100vh, which runs behind a phone's address bar. Give it a plain bar for the X
-   and fit it to the visible screen. "body" makes these win over Zite's own styles, which load later. */
-@media (max-width: 480px) {
-  body .fillout-embed-popup { height: 100vh !important; height: 100dvh !important; background: var(--bg); }
-  body .fillout-embed-popup .fillout-embed-iframe-container { height: calc(100vh - 56px) !important; height: calc(100dvh - 56px) !important; margin-top: 56px !important; border-top: 1px solid var(--line); }
-  body .fillout-embed-popup .fillout-embed-popup-close-icon { top: -46px !important; right: 12px !important; left: auto !important; width: 24px; height: 24px; padding: 6px; background: var(--ink) !important; color: var(--bg) !important; }
+/* sign-up form popup (our own, with the Zite form inside) */
+html.form-open { overflow: hidden; }
+.form-pop { position: fixed; inset: 0; z-index: 1000; display: grid; place-items: center; background: rgba(17, 10, 23, .6); padding: 40px 24px; }
+.form-pop[hidden] { display: none; }
+.form-pop-panel { width: min(1024px, 100%); height: 100%; max-height: 900px; display: flex; flex-direction: column; background: var(--surface); border-radius: var(--radius); overflow: hidden; box-shadow: 0 30px 80px rgba(0, 0, 0, .35); }
+.form-pop-bar { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 10px 12px 10px 20px; border-bottom: 1px solid var(--line); }
+.form-pop-bar h2 { font-size: 1.05rem; margin: 0; }
+.form-pop-body { position: relative; flex: 1; background: #ffffff; }
+.form-pop-body iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; opacity: 0; transition: opacity .25s ease; }
+.form-pop.ready iframe { opacity: 1; }
+.form-pop-wait { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; padding: 24px; text-align: center; background: var(--surface); color: var(--muted); }
+.form-pop.ready .form-pop-wait { display: none; }
+.form-pop-wait img { width: 72px; animation: form-pulse 1.4s ease-in-out infinite; }
+@keyframes form-pulse { 0%, 100% { opacity: .45; transform: scale(.94); } 50% { opacity: 1; transform: scale(1); } }
+@media (max-width: 600px) {
+  .form-pop { padding: 0; }
+  .form-pop-panel { height: 100vh; height: 100dvh; max-height: none; border-radius: 0; }
 }

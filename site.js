@@ -315,38 +315,94 @@
     counters.forEach((el) => io.observe(el));
   }
 
-  // Sign-up forms open as a Zite popup. Any link to a form (including ones added later by this script) is set up
-  // the first time someone points at it, taps it or tabs to it, so Zite's script only loads when it's needed.
-  // If the script can't load, the link opens the form page as normal.
+  // Sign-up forms open in our own popup, with the Zite form inside. To make it open straight away, the form starts
+  // loading in the background once a form button is on screen (only after the page has loaded, and not on data saver
+  // or a slow connection). Closing the popup keeps the form, so anything typed is still there when it's reopened.
+  // Without this script, or if something goes wrong, the buttons are normal links to the form page.
+  const FORM_TITLES = { mji9sucohd: "Join as a current apprentice", mfehit4zc2: "Join as an aspiring apprentice" };
   const formId = (a) => ZITE_IDS[(a.getAttribute("href") || "").replace(/\/+$/, "")];
-  let ziteLoading = null;
-  const setUpForms = () => {
-    let fresh = false;
-    document.querySelectorAll("a[href]").forEach((a) => {
-      const id = formId(a);
-      if (!id || a.dataset.ziteId) return;
-      Object.assign(a.dataset, { ziteId: id, ziteEmbedType: "popup", ziteInheritParameters: "", zitePopupSize: "medium" });
-      fresh = true;
-    });
-    const waiting = document.querySelector("a[data-zite-id]:not([data-zite-initialized])");
-    if (!waiting) return Promise.resolve();
-    if (ziteLoading && !fresh) return ziteLoading;
-    ziteLoading = new Promise((resolve, reject) => {
-      const s = document.createElement("script");
-      s.src = "https://server.zite.com/embed/v2-zite/";
-      s.onload = () => resolve(); s.onerror = () => { ziteLoading = null; reject(); };
-      document.body.append(s);
-    });
-    return ziteLoading;
+  const pops = {};
+  let lastLink = null;
+  const formSrc = (id) => {
+    const u = new URL(`https://${id}.zite.so/`);
+    new URL(location.href).searchParams.forEach((v, k) => u.searchParams.append(k, v)); // pass on e.g. ?ref= from the page address
+    u.searchParams.set("fillout-embed-type", "popup");
+    u.searchParams.set("fillout-embed-parent-page", location.href.split("#")[0]);
+    return u.toString();
+  };
+  const closePop = (p) => {
+    p.el.hidden = true;
+    document.documentElement.classList.remove("form-open");
+    document.removeEventListener("keydown", p.onKey);
+    if (lastLink) lastLink.focus();
+  };
+  const getPop = (id) => {
+    if (pops[id]) return pops[id];
+    const el = document.createElement("div");
+    el.className = "form-pop"; el.hidden = true;
+    el.innerHTML = `<div class="form-pop-panel" role="dialog" aria-modal="true" aria-labelledby="fp-${id}">
+      <div class="form-pop-bar"><h2 id="fp-${id}">${esc(FORM_TITLES[id] || "Join the network")}</h2>
+        <button class="icon-btn form-pop-close" type="button" aria-label="Close form"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+      <div class="form-pop-body">
+        <div class="form-pop-wait" role="status"><img class="logo-l" src="assets/emblem-light.png" alt=""><img class="logo-d" src="assets/emblem-dark.png" alt=""><p>Loading your form…</p>
+          <p class="form-pop-slow" hidden>Taking a while? <a target="_blank" rel="noopener">Open the form in a new tab</a>.</p></div>
+      </div></div>`;
+    document.body.append(el);
+    const p = { el, id, loaded: false, frame: null };
+    el.querySelector(".form-pop-close").addEventListener("click", () => closePop(p));
+    el.addEventListener("click", (e) => { if (e.target === el) closePop(p); }); // tap outside the form to close
+    p.onKey = (e) => {
+      if (e.key === "Escape") return closePop(p);
+      if (e.key === "Tab") { // keep keyboard focus inside the popup
+        const f = [...el.querySelectorAll("button, a[href], iframe")].filter((x) => x.offsetParent);
+        if (!f.length) return;
+        if (e.shiftKey && document.activeElement === f[0]) { e.preventDefault(); f[f.length - 1].focus(); }
+        else if (!e.shiftKey && document.activeElement === f[f.length - 1]) { e.preventDefault(); f[0].focus(); }
+      }
+    };
+    return (pops[id] = p);
+  };
+  const warm = (id) => {
+    const p = getPop(id);
+    if (p.frame) return p;
+    const f = (p.frame = document.createElement("iframe")); // src is set before it's added, so the only load event is the form's
+    f.title = FORM_TITLES[id] || "Sign-up form";
+    f.allow = "camera; microphone; geolocation";
+    f.src = formSrc(id);
+    f.addEventListener("load", () => { p.loaded = true; p.el.classList.add("ready"); });
+    p.el.querySelector(".form-pop-body").append(f);
+    return p;
+  };
+  const openPop = (a) => {
+    const id = formId(a), p = warm(id);
+    lastLink = a;
+    p.el.querySelector(".form-pop-slow a").href = a.href;
+    p.el.hidden = false;
+    document.documentElement.classList.add("form-open");
+    document.addEventListener("keydown", p.onKey);
+    p.el.querySelector(".form-pop-close").focus();
+    if (!p.loaded) setTimeout(() => { if (!p.loaded) p.el.querySelector(".form-pop-slow").hidden = false; }, 8000);
   };
   const formLink = (e) => { const a = e.target.closest && e.target.closest("a[href]"); return a && formId(a) ? a : null; };
-  ["pointerover", "focusin"].forEach((t) => document.addEventListener(t, (e) => { if (formLink(e)) setUpForms().catch(() => {}); }));
   document.addEventListener("click", (e) => {
     const a = formLink(e);
-    if (!a) return;
-    if (e.metaKey || e.ctrlKey || e.shiftKey || e.button > 0) { e.stopPropagation(); return; } // new tab or window: leave it alone
+    if (!a || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button > 0) return; // new tab or window: normal link
     e.preventDefault();
-    if (a.dataset.ziteInitialized) return; // Zite's own click handler opens the popup
-    setUpForms().then(() => a.dataset.ziteInitialized ? a.click() : (location.href = a.href)).catch(() => (location.href = a.href));
-  }, true);
+    openPop(a);
+  });
+  // load early on intent (pointing at, touching or tabbing to a button) ...
+  ["pointerover", "touchstart", "focusin"].forEach((t) => document.addEventListener(t, (e) => { const a = formLink(e); if (a) warm(formId(a)); }, { passive: true }));
+  // ... or once a form button is on screen, after the page has loaded, unless the connection is slow or on data saver
+  const conn = navigator.connection || {};
+  const easyConnection = !conn.saveData && !/(^|-)2g$/.test(conn.effectiveType || "");
+  if (easyConnection && "IntersectionObserver" in window) {
+    const watch = () => {
+      const seen = new IntersectionObserver((entries) => entries.forEach((en) => {
+        if (en.isIntersecting) { seen.unobserve(en.target); warm(formId(en.target)); }
+      }));
+      document.querySelectorAll("a[href]").forEach((a) => { if (formId(a)) seen.observe(a); });
+    };
+    const later = () => (window.requestIdleCallback ? requestIdleCallback(watch, { timeout: 2500 }) : setTimeout(watch, 800));
+    document.readyState === "complete" ? later() : addEventListener("load", later);
+  }
 })();
