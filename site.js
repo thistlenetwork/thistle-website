@@ -1,6 +1,8 @@
 /* Thistle Network shared script: header, footer, theme, events data, small widgets. */
 (function () {
   const FORMS = { aspiring: "https://thistleaspire.zite.so", current: "https://thistlenetwork.zite.so" };
+  // Zite ids for the two sign-up forms, so links to them open as a popup instead of a new page.
+  const ZITE_IDS = { "https://thistleaspire.zite.so": "mfehit4zc2", "https://thistlenetwork.zite.so": "mji9sucohd" };
   const EMAIL = "general@thistle.network";
   const page = document.body.dataset.page || "home";
 
@@ -291,4 +293,39 @@
     const io = new IntersectionObserver((entries) => entries.forEach((e) => { if (e.isIntersecting) { io.unobserve(e.target); run(e.target); } }), { threshold: 0.6 });
     counters.forEach((el) => io.observe(el));
   }
+
+  // Sign-up forms open as a Zite popup. Any link to a form (including ones added later by this script) is set up
+  // the first time someone points at it, taps it or tabs to it, so Zite's script only loads when it's needed.
+  // If the script can't load, the link opens the form page as normal.
+  const formId = (a) => ZITE_IDS[(a.getAttribute("href") || "").replace(/\/+$/, "")];
+  let ziteLoading = null;
+  const setUpForms = () => {
+    let fresh = false;
+    document.querySelectorAll("a[href]").forEach((a) => {
+      const id = formId(a);
+      if (!id || a.dataset.ziteId) return;
+      Object.assign(a.dataset, { ziteId: id, ziteEmbedType: "popup", ziteInheritParameters: "", zitePopupSize: "medium" });
+      fresh = true;
+    });
+    const waiting = document.querySelector("a[data-zite-id]:not([data-zite-initialized])");
+    if (!waiting) return Promise.resolve();
+    if (ziteLoading && !fresh) return ziteLoading;
+    ziteLoading = new Promise((resolve, reject) => {
+      const s = document.createElement("script");
+      s.src = "https://server.zite.com/embed/v2-zite/";
+      s.onload = () => resolve(); s.onerror = () => { ziteLoading = null; reject(); };
+      document.body.append(s);
+    });
+    return ziteLoading;
+  };
+  const formLink = (e) => { const a = e.target.closest && e.target.closest("a[href]"); return a && formId(a) ? a : null; };
+  ["pointerover", "focusin"].forEach((t) => document.addEventListener(t, (e) => { if (formLink(e)) setUpForms().catch(() => {}); }));
+  document.addEventListener("click", (e) => {
+    const a = formLink(e);
+    if (!a) return;
+    if (e.metaKey || e.ctrlKey || e.shiftKey || e.button > 0) { e.stopPropagation(); return; } // new tab or window: leave it alone
+    e.preventDefault();
+    if (a.dataset.ziteInitialized) return; // Zite's own click handler opens the popup
+    setUpForms().then(() => a.dataset.ziteInitialized ? a.click() : (location.href = a.href)).catch(() => (location.href = a.href));
+  }, true);
 })();
