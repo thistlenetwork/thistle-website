@@ -368,3 +368,12 @@ p { margin: 0; }
 .site-footer .fine-links a { font-size: .88rem; }
 .site-footer .fine { align-items: center; }
 .event .status .spaces { display: block; margin-top: 6px; font-size: .85rem; font-weight: 600; color: var(--green); text-align: center; }
+
+/* Zite form popup on phones: Zite leaves a 40px gap above the form where our header shows through, puts its X over
+   the Register button, and sizes to 100vh, which runs behind a phone's address bar. Give it a plain bar for the X
+   and fit it to the visible screen. "body" makes these win over Zite's own styles, which load later. */
+@media (max-width: 480px) {
+  body .fillout-embed-popup { height: 100vh !important; height: 100dvh !important; background: var(--bg); }
+  body .fillout-embed-popup .fillout-embed-iframe-container { height: calc(100vh - 56px) !important; height: calc(100dvh - 56px) !important; margin-top: 56px !important; border-top: 1px solid var(--line); }
+  body .fillout-embed-popup .fillout-embed-popup-close-icon { top: -46px !important; right: 12px !important; left: auto !important; width: 24px; height: 24px; padding: 6px; background: var(--ink) !important; color: var(--bg) !important; }
+}
