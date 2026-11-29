@@ -361,8 +361,8 @@ html.form-open { overflow: hidden; }
 .form-pop { position: fixed; inset: 0; z-index: 1000; display: grid; place-items: center; background: rgba(17, 10, 23, .6); padding: 40px 24px; }
 .form-pop[hidden] { display: none; }
 .form-pop-panel { width: min(1024px, 100%); height: 100%; max-height: 900px; display: flex; flex-direction: column; background: var(--surface); border-radius: var(--radius); overflow: hidden; box-shadow: 0 30px 80px rgba(0, 0, 0, .35); }
-.form-pop-bar { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 10px 12px 10px 20px; border-bottom: 1px solid var(--line); }
-.form-pop-bar h2 { font-size: 1.05rem; margin: 0; }
+.form-pop-bar { display: grid; grid-template-columns: 40px 1fr 40px; align-items: center; gap: 12px; padding: 10px 12px; border-bottom: 1px solid var(--line); }
+.form-pop-bar h2 { grid-column: 2; font-size: 1.05rem; margin: 0; text-align: center; }
 .form-pop-body { position: relative; flex: 1; background: #ffffff; }
 .form-pop-body iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; opacity: 0; transition: opacity .25s ease; }
 .form-pop.ready iframe { opacity: 1; }
