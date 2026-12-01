@@ -4,13 +4,19 @@
   // Zite ids for the two sign-up forms, so links to them open as a popup instead of a new page.
   const ZITE_IDS = { "https://thistleaspire.zite.so": "mfehit4zc2", "https://thistlenetwork.zite.so": "mji9sucohd" };
   const EMAIL = "general@thistle.network";
-  // Logos on the Work with us page. One line each; logo goes in assets/, w and h are its size in pixels.
-  // type "support": a pledge we've made (also shown in the footer). type "partner": an organisation we've done something with,
-  // that has agreed to be listed and to us using its logo. The partners row stays hidden until there's at least one.
-  const SUPPORTS = [
-    { type: "support", href: "https://dyw.scot/pledge", img: "assets/dyw-pledge-partner-badge.png", w: 600, h: 192, alt: "Developing the Young Workforce – Proud to be a Pledge Partner" },
+  // Partners, shown on the Partners page. One entry each. A partner is an organisation we've done something with,
+  // that has agreed to be listed. Add "img" (in assets/, with w and h in pixels) once they've OK'd their logo;
+  // until then their name shows instead. "footer: true" also shows the logo in the footer, under "Proud to support".
+  const PARTNERS = [
+    { name: "Developing the Young Workforce", href: "https://dyw.scot/pledge", img: "assets/dyw-pledge-partner-badge.png", w: 600, h: 192,
+      alt: "Developing the Young Workforce – Proud to be a Pledge Partner", footer: true,
+      note: "We've signed the DYW Pledge, committing to help young people in Scotland take their first steps into work." },
+    { name: "ILI Group Foundation", href: "https://www.ili-energy.com", img: "assets/ili-group-logo.jpg", w: 640, h: 342, alt: "ILI Group",
+      note: "Working with us to hear directly from apprentices, starting with feedback events in Glasgow and Edinburgh in early 2027." },
   ];
-  const logoTile = (s) => `<a href="${s.href}" target="_blank" rel="noopener"><img src="${s.img}" width="${s.w}" height="${s.h}" alt="${s.alt.replace(/"/g, "&quot;")}" loading="lazy"><span class="sr-only"> (opens in a new tab)</span></a>`;
+  const partnerLogo = (p) => `<a class="partner-logo" href="${p.href}" target="_blank" rel="noopener">${p.img
+    ? `<img src="${p.img}" width="${p.w}" height="${p.h}" alt="${esc(p.alt || p.name)}" loading="lazy">`
+    : `<span class="partner-name">${esc(p.name)}</span>`}<span class="sr-only"> (opens in a new tab)</span></a>`;
   const page = document.body.dataset.page || "home";
 
   // Keep beta and preview copies out of search results; only the real domain is indexed.
@@ -54,7 +60,7 @@
     ["current", "current", "Current"],
     ["events", "events", "Events"],
     ["about", "about", "About"],
-    ["work", "work-with-us", "Work with us"]
+    ["partners", "partners", "Partners"]
   ];
 
   const logo = (cls) => `<img class="logo-l ${cls || ""}" src="assets/wordmark-light.png" alt="Thistle Network"><img class="logo-d ${cls || ""}" src="assets/wordmark-dark.png" alt="Thistle Network">`;
@@ -82,12 +88,12 @@
         <a href="https://uk.linkedin.com/company/thistlenetwork" aria-label="LinkedIn">${icon.linkedin}</a>
         <a href="https://www.instagram.com/thistlenetwork/" aria-label="Instagram">${icon.instagram}</a>
         <a href="https://www.tiktok.com/@thistlenetwork" aria-label="TikTok">${icon.tiktok}</a>
-      </div>${page === "work" ? "" : SUPPORTS.filter((s) => s.type === "support").map((s) => `<div class="footer-pledge"><p>Proud to support</p>${logoTile(s)}</div>`).join("")}</div>
+      </div>${page === "partners" ? "" : PARTNERS.filter((p) => p.footer).map((p) => `<div class="footer-pledge"><p>Proud to support</p>${partnerLogo(p)}</div>`).join("")}</div>
     <div><h2>Network</h2><ul>
       <li><a href="aspiring">Aspiring apprentices</a></li><li><a href="current">Current apprentices</a></li>
       <li><a href="events">Events</a></li><li><a href="about">About the network</a></li></ul></div>
     <div><h2>Get involved</h2><ul>
-      <li><a href="join">Register to join</a></li><li><a href="work-with-us">Work with us</a></li>
+      <li><a href="join">Register to join</a></li><li><a href="partners">Partners</a></li>
       <li><a href="about#contact">Contact us</a></li></ul></div>
     <div class="fine"><span>© ${new Date().getFullYear()} The Thistle Network. Made by apprentices, for apprentices, in Scotland.</span>
       <nav aria-label="Policies"><ul class="fine-links"><li><a href="privacy">Privacy policy</a></li></ul></nav></div>
@@ -216,12 +222,9 @@
     }).catch(() => { nextBox.innerHTML = `<p class="lede">Events didn't load. Refresh the page to try again.</p>`; });
   }
 
-  // Work with us page: logo rows, each hidden until it has something in it
-  document.querySelectorAll("[data-supports]").forEach((el) => {
-    const items = SUPPORTS.filter((s) => s.type === el.dataset.supports);
-    el.innerHTML = items.map((s) => `<li>${logoTile(s)}</li>`).join("");
-    const group = el.closest("[data-supports-group]");
-    if (group) group.hidden = !items.length;
+  // Partners page
+  document.querySelectorAll("[data-partners]").forEach((el) => {
+    el.innerHTML = PARTNERS.map((p) => `<li class="partner">${partnerLogo(p)}<div><h3>${esc(p.name)}</h3><p>${esc(p.note)}</p></div></li>`).join("");
   });
   const doneEls = document.querySelectorAll("[data-events-done]");
   if (doneEls.length) loadEvents().then((all) => {
