@@ -1,8 +1,9 @@
 /* Thistle Network shared script: header, footer, theme, events data, small widgets. */
 (function () {
-  // Current apprentices in the WhatsApp community. Not everyone has filled in the sign-up form, so the site shows
-  // whichever number is higher. Update this by hand when the community grows.
-  const COMMUNITY = { current: 196, checked: "2026-12-02" };
+  // People in the current apprentice WhatsApp community who haven't filled in the sign-up form (196 in the community vs
+  // 166 on the form on 2 December 2026). Added to the live form count so the headline matches the community. Worth
+  // rechecking against the WhatsApp count every few months, as some of them may fill in the form later.
+  const NOT_ON_FORM = 30;
   const FORMS = { aspiring: "https://thistleaspire.zite.so", current: "https://thistlenetwork.zite.so" };
   // Zite ids for the two sign-up forms, so links to them open as a popup instead of a new page.
   const ZITE_IDS = { "https://thistleaspire.zite.so": "mfehit4zc2", "https://thistlenetwork.zite.so": "mji9sucohd" };
@@ -13,7 +14,7 @@
   const PARTNERS = [
     { name: "Developing the Young Workforce", href: "https://dyw.scot/pledge", img: "assets/dyw-pledge-partner-badge.png", imgDark: "assets/dyw-pledge-partner-badge-white.png", w: 470, h: 142,
       alt: "Developing the Young Workforce – Proud to be a Pledge Partner", footer: true },
-    { name: "ILI Group Foundation", href: "https://www.ili-energy.com", img: "assets/ili-group-logo.webp", w: 640, h: 342, alt: "ILI Group" },
+    { name: "ILI Group", href: "https://www.ili-energy.com", img: "assets/ili-group-logo.webp", w: 640, h: 342, alt: "ILI Group" },
   ];
   const partnerLogo = (p) => `<a class="partner-logo" href="${p.href}" target="_blank" rel="noopener">${p.img
     ? (p.imgDark
@@ -62,8 +63,8 @@
     ["aspiring", "aspiring", "Aspiring"],
     ["current", "current", "Current"],
     ["events", "events", "Events"],
-    ["about", "about", "About"],
-    ["partners", "partners", "Partners"]
+    ["partners", "partners", "Partners"],
+    ["about", "about", "About"]
   ];
 
   const logo = (cls) => `<img class="logo-l ${cls || ""}" src="assets/wordmark-light.png" alt="Thistle Network"><img class="logo-d ${cls || ""}" src="assets/wordmark-dark.png" alt="Thistle Network">`;
@@ -73,7 +74,7 @@
   header.className = "site-header";
   header.innerHTML = `<div class="wrap">
     <a class="brand" href="./" aria-label="Thistle Network home">${logo()}</a>
-    <nav class="nav" id="site-nav" aria-label="Main">${nav.map(([k, h, l]) => `<a href="${h}"${k === page ? ' aria-current="page"' : ""}>${l}</a>`).join("")}</nav>
+    <nav class="nav" id="site-nav" aria-label="Main">${nav.map(([k, h, l]) => `<a href="${h}"${k === "home" ? ' class="nav-home"' : ""}${k === page ? ' aria-current="page"' : ""}>${l}</a>`).join("")}</nav>
     <div class="header-tools">
       <button class="icon-btn" id="theme-btn" type="button" aria-label="Switch colour theme"></button>
       <button class="icon-btn menu-btn" id="menu-btn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="site-nav">${icon.menu}</button>
@@ -92,13 +93,13 @@
         <a href="https://www.instagram.com/thistlenetwork/" aria-label="Instagram">${icon.instagram}</a>
         <a href="https://www.tiktok.com/@thistlenetwork" aria-label="TikTok">${icon.tiktok}</a>
       </div></div>
+    ${PARTNERS.filter((p) => p.footer).map((p) => `<div class="footer-pledge"><h2>Proud to support</h2>${partnerLogo(p)}</div>`).join("")}
     <div><h2>Network</h2><ul>
       <li><a href="aspiring">Aspiring apprentices</a></li><li><a href="current">Current apprentices</a></li>
       <li><a href="events">Events</a></li><li><a href="about">About the network</a></li></ul></div>
     <div><h2>Get involved</h2><ul>
       <li><a href="join">Register to join</a></li><li><a href="partners">Partners</a></li>
       <li><a href="about#contact">Contact us</a></li></ul></div>
-    ${PARTNERS.filter((p) => p.footer).map((p) => `<div class="footer-pledge"><h2>Proud to support</h2>${partnerLogo(p)}</div>`).join("")}
     <div class="fine"><span>© ${new Date().getFullYear()} The Thistle Network. Made by apprentices, for apprentices, in Scotland.</span>
       <nav aria-label="Policies"><ul class="fine-links"><li><a href="privacy">Privacy policy</a></li></ul></nav></div>
   </div>`;
@@ -241,7 +242,7 @@
   if (S) {
     const longDate = (iso, opts) => new Date(iso + "T12:00:00").toLocaleDateString("en-GB", opts);
     const nums = {
-      members: Math.max(S.members, COMMUNITY.current), employers: S.employers, places: S.places, providers: S.providers, last30: S.last30,
+      members: S.members + NOT_ON_FORM, employers: S.employers, places: S.places, providers: S.providers, last30: S.last30,
       friendShare: S.friendShare, graduateShare: S.graduateShare, firstMonth: S.growth[0].total, aspiring: S.aspiring || 0,
       moreEmployers: S.employers - S.namedEmployers.length
     };
