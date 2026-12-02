@@ -6,14 +6,16 @@
   const EMAIL = "general@thistle.network";
   // Partners, shown on the Partners page. One entry each. A partner is an organisation we've done something with,
   // that has agreed to be listed. No dates or one-off details here: partners are shown as ongoing. Add "img" (in assets/, with w and h in pixels) once they've OK'd their logo;
-  // until then their name shows instead. "footer: true" also shows the logo in the footer, under "Proud to support".
+  // until then their name shows instead. Logos need a see-through background; add "imgDark" for a version made for dark mode. "footer: true" also shows the logo in the footer, under "Proud to support".
   const PARTNERS = [
-    { name: "Developing the Young Workforce", href: "https://dyw.scot/pledge", img: "assets/dyw-pledge-partner-badge.png", w: 600, h: 192,
+    { name: "Developing the Young Workforce", href: "https://dyw.scot/pledge", img: "assets/dyw-pledge-partner-badge.png", imgDark: "assets/dyw-pledge-partner-badge-white.png", w: 600, h: 192,
       alt: "Developing the Young Workforce – Proud to be a Pledge Partner", footer: true },
-    { name: "ILI Group Foundation", href: "https://www.ili-energy.com", img: "assets/ili-group-logo.jpg", w: 640, h: 342, alt: "ILI Group" },
+    { name: "ILI Group Foundation", href: "https://www.ili-energy.com", img: "assets/ili-group-logo.webp", w: 640, h: 342, alt: "ILI Group" },
   ];
   const partnerLogo = (p) => `<a class="partner-logo" href="${p.href}" target="_blank" rel="noopener">${p.img
-    ? `<img src="${p.img}" width="${p.w}" height="${p.h}" alt="${esc(p.alt || p.name)}" loading="lazy">`
+    ? (p.imgDark
+      ? `<img class="logo-l" src="${p.img}" width="${p.w}" height="${p.h}" alt="${esc(p.alt || p.name)}" loading="lazy"><img class="logo-d" src="${p.imgDark}" width="${p.w}" height="${p.h}" alt="${esc(p.alt || p.name)}" loading="lazy">`
+      : `<img src="${p.img}" width="${p.w}" height="${p.h}" alt="${esc(p.alt || p.name)}" loading="lazy">`)
     : `<span class="partner-name">${esc(p.name)}</span>`}<span class="sr-only"> (opens in a new tab)</span></a>`;
   const page = document.body.dataset.page || "home";
 
