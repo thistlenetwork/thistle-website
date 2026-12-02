@@ -5,14 +5,12 @@
   const ZITE_IDS = { "https://thistleaspire.zite.so": "mfehit4zc2", "https://thistlenetwork.zite.so": "mji9sucohd" };
   const EMAIL = "general@thistle.network";
   // Partners, shown on the Partners page. One entry each. A partner is an organisation we've done something with,
-  // that has agreed to be listed. Add "img" (in assets/, with w and h in pixels) once they've OK'd their logo;
+  // that has agreed to be listed. No dates or one-off details here: partners are shown as ongoing. Add "img" (in assets/, with w and h in pixels) once they've OK'd their logo;
   // until then their name shows instead. "footer: true" also shows the logo in the footer, under "Proud to support".
   const PARTNERS = [
     { name: "Developing the Young Workforce", href: "https://dyw.scot/pledge", img: "assets/dyw-pledge-partner-badge.png", w: 600, h: 192,
-      alt: "Developing the Young Workforce – Proud to be a Pledge Partner", footer: true,
-      note: "We've signed the DYW Pledge, committing to help young people in Scotland take their first steps into work." },
-    { name: "ILI Group Foundation", href: "https://www.ili-energy.com", img: "assets/ili-group-logo.jpg", w: 640, h: 342, alt: "ILI Group",
-      note: "Working with us to hear directly from apprentices, starting with feedback events in Glasgow and Edinburgh in early 2027." },
+      alt: "Developing the Young Workforce – Proud to be a Pledge Partner", footer: true },
+    { name: "ILI Group Foundation", href: "https://www.ili-energy.com", img: "assets/ili-group-logo.jpg", w: 640, h: 342, alt: "ILI Group" },
   ];
   const partnerLogo = (p) => `<a class="partner-logo" href="${p.href}" target="_blank" rel="noopener">${p.img
     ? `<img src="${p.img}" width="${p.w}" height="${p.h}" alt="${esc(p.alt || p.name)}" loading="lazy">`
@@ -224,7 +222,7 @@
 
   // Partners page
   document.querySelectorAll("[data-partners]").forEach((el) => {
-    el.innerHTML = PARTNERS.map((p) => `<li class="partner">${partnerLogo(p)}<div><h3>${esc(p.name)}</h3><p>${esc(p.note)}</p></div></li>`).join("");
+    el.innerHTML = PARTNERS.map((p) => `<li class="partner">${partnerLogo(p)}<h3>${esc(p.name)}</h3></li>`).join("");
   });
   const doneEls = document.querySelectorAll("[data-events-done]");
   if (doneEls.length) loadEvents().then((all) => {

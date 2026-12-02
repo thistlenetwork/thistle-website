@@ -255,9 +255,8 @@ p { margin: 0; }
 
 /* partners (Partners page). Logo tiles stay white in dark mode because logos are made for light backgrounds. */
 .partners { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px; }
-.partner { display: flex; flex-direction: column; gap: 16px; padding: 20px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); }
-.partner h3 { margin: 0 0 6px; }
-.partner p { margin: 0; color: var(--muted); }
+.partner { display: flex; flex-direction: column; gap: 14px; padding: 16px 16px 18px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); }
+.partner h3 { margin: 0; font-size: 1.05rem; text-align: center; }
 .partner-logo { display: flex; align-items: center; justify-content: center; height: 128px; padding: 18px 22px; background: #ffffff; border: 1px solid var(--line); border-radius: 12px; text-decoration: none; }
 .partner-logo img { display: block; width: 100%; height: 100%; object-fit: contain; }
 .partner-name { font: 800 1.35rem/1.15 var(--f-display); color: #1c1024; text-align: center; }

@@ -31,8 +31,11 @@
   .so-far b { font: 800 clamp(2.6rem, 6vw, 4rem)/0.9 var(--f-num); letter-spacing: -0.025em; color: var(--purple-text); font-variant-numeric: tabular-nums; }
   .so-far div:nth-child(even) b { color: var(--green); }
   .so-far span { color: var(--muted); }
-  .help-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; }
-  .help-grid .card p { color: var(--muted); }
+  .help-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px; }
+  .help-grid .card { display: flex; flex-direction: column; gap: 18px; }
+  .help-grid .card > span { font: 700 .95rem/1 var(--f-num); color: var(--green); }
+  .help-grid h3 { font-size: 1.15rem; margin: 0 0 4px; }
+  .help-grid p { color: var(--muted); margin: 0; }
 </style>
 </head>
 <body data-page="partners">
@@ -42,7 +45,7 @@
       <div class="stack rise">
         <span class="eyebrow">Partners</span>
         <h1>Work with us<span class="green">.</span></h1>
-        <p class="lede">We're an apprentice-led community across Scotland. We work with employers, foundations and organisations that want to reach apprentices, hear from them and help them get ahead.</p>
+        <p class="lede">We're Scotland's apprentice-led community, for people thinking about an apprenticeship and people already on one. We work with employers, foundations and organisations that want to reach, support and hear from both.</p>
       </div>
       <img class="hero-emblem logo-l" src="assets/emblem-light.png" alt=""><img class="hero-emblem logo-d" src="assets/emblem-dark.png" alt="">
     </div>
@@ -61,17 +64,16 @@
   <section class="band" id="so-far">
     <div class="wrap">
       <div class="section-head">
-        <span class="eyebrow">So far</span>
-        <h2>Built by apprentices, from the ground up.</h2>
-        <p class="lede">Every event so far has been for current apprentices, from food nights and hikes to days out.</p>
+        <span class="eyebrow">Who you'll reach</span>
+        <h2>One network, both sides of the journey.</h2>
+        <p class="lede">Young people working towards an apprenticeship, and apprentices already on one, across Scotland.</p>
       </div>
       <div class="so-far">
-        <div><b data-stat="members">163</b><span>apprentices in the network</span></div>
+        <div><b data-stat="aspiring">22</b><span>aspiring apprentices</span></div>
+        <div><b data-stat="members">163</b><span>current apprentices</span></div>
         <div><b data-stat="employers">66</b><span>employers they work for</span></div>
         <div><b data-events-done="events">14</b><span>events run</span></div>
-        <div><b data-events-done="spots">270</b><span>spots filled</span></div>
       </div>
-      <p style="margin-top:24px"><a class="btn btn-ghost" href="events">See our events</a></p>
     </div>
   </section>
 
@@ -80,14 +82,18 @@
       <div class="section-head">
         <span class="eyebrow">Get involved</span>
         <h2>Ways to work with us.</h2>
-        <p class="lede">Every partnership helps us reach more apprentices across Scotland. Here are some of the ways organisations get involved.</p>
+        <p class="lede">Every partnership helps us reach more apprentices across Scotland, whether they're applying now or already on the job.</p>
       </div>
       <div class="help-grid">
-        <div class="card"><h3>Hear from apprentices</h3><p>Want apprentices' views to shape your plans? We'll organise the session and bring the apprentices to the table.</p></div>
-        <div class="card"><h3>Sponsor an event</h3><p>Back an event, a trip or a workshop series, and help keep costs down for apprentices.</p></div>
-        <div class="card"><h3>Host an insight day</h3><p>Open your doors to aspiring apprentices for a day. We'll bring the group and handle sign-ups.</p></div>
-        <div class="card"><h3>Take a stall</h3><p>Meet apprentices and applicants face to face at our flagship events, planned for August 2027.</p></div>
-        <div class="card"><h3>Run a session with us</h3><p>Webinars, workshops and mock interviews for aspiring apprentices, run together with us.</p></div>
+        <div class="card"><span>Aspiring apprentices</span>
+          <div><h3>Host an insight day</h3><p>Open your doors for a day to people thinking about an apprenticeship. We'll bring the group and handle sign-ups.</p></div>
+          <div><h3>Run a session with us</h3><p>Webinars, workshops and mock interviews for people applying now.</p></div></div>
+        <div class="card"><span>Current apprentices</span>
+          <div><h3>Sponsor an event</h3><p>Back the socials, trips and events that bring apprentices across Scotland together.</p></div>
+          <div><h3>Introduce your apprentices</h3><p>Point the apprentices in your organisation our way, so they have people to lean on beyond their own workplace.</p></div></div>
+        <div class="card"><span>Both</span>
+          <div><h3>Hear from apprentices</h3><p>Want apprentices' views to shape your plans? We'll organise the session and bring them to the table.</p></div>
+          <div><h3>Take a stall</h3><p>Meet apprentices and applicants face to face at our flagship events.</p></div></div>
       </div>
     </div>
   </section>
