@@ -165,7 +165,7 @@ p { margin: 0; }
 .pill-plain { background: transparent; border: 1px solid var(--line); color: var(--muted); }
 
 /* next event / countdown */
-.next-event { display: grid; grid-template-columns: 1fr auto; gap: 24px; align-items: center; background: var(--surface); border: 1px solid var(--line); border-radius: 22px; padding: clamp(24px, 4vw, 40px); }
+.next-event { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 24px; align-items: center; background: var(--surface); border: 1px solid var(--line); border-radius: 22px; padding: clamp(24px, 4vw, 40px); }
 .next-event h2, .next-event h3 { font-size: var(--s3); }
 .countdown { display: flex; gap: 10px; }
 .countdown div { background: var(--purple-soft); border-radius: 12px; padding: 12px 14px; min-width: 70px; text-align: center; }
@@ -358,7 +358,7 @@ p { margin: 0; }
 .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
 /* event details line */
 .event .facts, .next-event .facts { display: flex; flex-wrap: wrap; gap: 4px 14px; margin-top: 8px; font-size: .9rem; color: var(--ink); }
-.event .facts span, .next-event .facts span { white-space: nowrap; }
+.event .facts span, .next-event .facts span { min-width: 0; }
 
 @media (max-width: 480px) { .hide-sm { display: none; } }
 .header-tools .btn { white-space: nowrap; }
