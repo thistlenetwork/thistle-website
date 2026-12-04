@@ -389,3 +389,19 @@ html.form-open { overflow: hidden; }
   .form-pop { padding: 0; }
   .form-pop-panel { height: 100vh; height: 100dvh; max-height: none; border-radius: 0; }
 }
+
+/* event cards, kept to the minimum: who, name, one line of when and where, and the button */
+.event { grid-template-columns: 72px 1fr auto; padding: 18px 22px; gap: 20px; }
+.event .date { padding-right: 18px; }
+.event .date small { display: block; text-transform: uppercase; letter-spacing: .06em; }
+.event h3 { font-size: 1.2rem; margin: 4px 0 4px; }
+.event .event-who { font: 600 .78rem/1 var(--f-mono); background: none; padding: 0; }
+.event .event-who.pill-aspiring { color: var(--purple-text); } .event .event-who.pill-current { color: var(--green); }
+.event .event-when { color: var(--muted); font-size: .95rem; margin: 0; }
+@media (max-width: 600px) {
+  .event { grid-template-columns: 56px 1fr; gap: 16px; padding: 16px; }
+  .event .date { padding-right: 14px; }
+  .event .status { grid-column: 2; text-align: left; }
+  .event .status .spaces { text-align: left; }
+}
+.next-event .next-when { color: var(--muted); font-size: 1.05rem; margin: 0; }

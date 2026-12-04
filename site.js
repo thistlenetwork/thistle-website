@@ -192,10 +192,11 @@
       const spacesLine = left === null ? "" : `<small class="spaces">${left === 1 ? "1 space left" : `${left} spaces left`}</small>`;
       status = `<div class="status"><a class="btn btn-ghost" href="${esc(signUpFor(e))}">${e.cta ? "Sign up" : "Register interest"}<span class="sr-only"> for ${esc(e.title)}</span></a>${spacesLine}</div>`;
     }
+    // kept to the minimum: who it's for, the name, one line of when and where, and the button
+    const when = d ? [d.toLocaleDateString("en-GB", { weekday: "short" }), past ? "" : e.time, e.place].filter(Boolean).join(" · ") : `Date to be confirmed · ${e.place}`;
     return `<article class="event">
-      <div class="date">${d ? `<b>${d.getDate()}</b><small>${MONTHS[d.getMonth()]} ${d.getFullYear()}</small>` : `<b>TBC</b><small>Date soon</small>`}</div>
-      <div><h3>${esc(e.title)}</h3><p>${esc(e.blurb)}</p>${past ? "" : facts(e)}
-        <div class="meta"><span class="pill ${cls}">${who}</span><span class="pill pill-plain">${esc(e.place)}</span><span class="pill pill-plain">${past ? "Past" : d ? "Upcoming" : "Date to be confirmed"}</span></div></div>
+      <div class="date">${d ? `<b>${d.getDate()}</b><small>${MONTHS[d.getMonth()]}${d.getFullYear() !== new Date().getFullYear() ? ` ${d.getFullYear()}` : ""}</small>` : `<b>TBC</b>`}</div>
+      <div class="event-main"><span class="event-who ${cls}">${who}</span><h3>${esc(e.title)}</h3><p class="event-when">${esc(when)}</p></div>
       ${status}</article>`;
   };
 
@@ -210,7 +211,10 @@
       const ev = nextEvent(events), t = eventTotals(events);
       const more = `<div><a class="btn btn-purple" href="events">See all events ${icon.arrow}</a></div>`;
       if (ev) {
-        nextBox.innerHTML = `<div class="stack"><span class="eyebrow">Next event in ${esc(ev.place)}</span><h2>${esc(ev.title)}</h2><p class="lede">${fmtLong(ev.date)}. ${esc(ev.blurb)}</p>${facts(ev)}${more}</div><div class="countdown" aria-label="Time until ${esc(ev.title)}"></div>`;
+        // kept to the minimum: who it's for, the name, one line of when and where, and the buttons
+        const [, whoLabel] = AUDIENCE[audienceOf(ev)];
+        const when = [parseDate(ev.date).toLocaleDateString("en-GB", { weekday: "short", day: "numeric", month: "long" }), ev.time, ev.place].filter(Boolean).join(" · ");
+        nextBox.innerHTML = `<div class="stack"><span class="eyebrow">Next event · ${whoLabel}</span><h2>${esc(ev.title)}</h2><p class="next-when">${esc(when)}</p><div class="hero-actions"><a class="btn btn-primary" href="${esc(signUpFor(ev))}">Sign up<span class="sr-only"> for ${esc(ev.title)}</span></a><a class="btn btn-ghost" href="events">All events</a></div></div><div class="countdown" aria-label="Time until ${esc(ev.title)}"></div>`;
         startCountdown(nextBox.querySelector(".countdown"), ev);
         return;
       }
