@@ -1,5 +1,9 @@
 /* Thistle Network shared script: header, footer, theme, events data, small widgets. */
 (function () {
+  // People in the current apprentice WhatsApp community who haven't filled in the sign-up form (196 in the community vs
+  // 166 on the form on 2 December 2026). Added to the live form count so the headline matches the community. Worth
+  // rechecking against the WhatsApp count every few months, as some of them may fill in the form later.
+  const NOT_ON_FORM = 30;
   const FORMS = { aspiring: "https://thistleaspire.zite.so", current: "https://thistlenetwork.zite.so" };
   // Zite ids for the two sign-up forms, so links to them open as a popup instead of a new page.
   const ZITE_IDS = { "https://thistleaspire.zite.so": "mfehit4zc2", "https://thistlenetwork.zite.so": "mji9sucohd" };
@@ -218,7 +222,7 @@
   if (S) {
     const longDate = (iso, opts) => new Date(iso + "T12:00:00").toLocaleDateString("en-GB", opts);
     const nums = {
-      members: S.members, employers: S.employers, places: S.places, providers: S.providers, last30: S.last30,
+      members: S.members + NOT_ON_FORM, employers: S.employers, places: S.places, providers: S.providers, last30: S.last30,
       friendShare: S.friendShare, graduateShare: S.graduateShare, firstMonth: S.growth[0].total, aspiring: S.aspiring || 0,
       moreEmployers: S.employers - S.namedEmployers.length
     };
