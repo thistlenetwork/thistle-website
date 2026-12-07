@@ -16,7 +16,7 @@ export const ROLES = [
   },
   {
     employer: "Lloyds Banking Group", role: "Consumer Financial Services Professional Apprentice", sector: "Finance & banking",
-    location: "Edinburgh", level: "Degree-level apprenticeship", closes: "2027-01-26", start: "Apr 2027", salary: "£27,400",
+    location: "Edinburgh", level: "Higher or degree apprenticeship", closes: "2027-01-26", start: "Apr 2027", salary: "£27,400",
     requirements: "Three years, with a Chartered Banker Institute qualification. 13 places.",
     link: "https://www.findapprenticeship.service.gov.uk/apprenticeship/VAC2000062685"
   },
@@ -28,13 +28,13 @@ export const ROLES = [
   },
   {
     employer: "Grant Thornton", role: "Public Sector Audit School Leaver Programme", sector: "Accountancy",
-    location: "Glasgow", level: "School leaver", closes: null, start: "Autumn 2027", salary: "£29,000",
+    location: "Glasgow", level: "School leaver programme", closes: null, start: "Autumn 2027", salary: "£29,000",
     requirements: "Flexible entry requirements.",
     link: "https://www.grantthornton.co.uk/careers/early-careers-job-search/public-sector-audit-school-leaver-programme-autumn-2027---glasgow_trn27_1332/"
   },
   {
     employer: "Grant Thornton", role: "Private Capital Audit School Leaver Programme", sector: "Accountancy",
-    location: "Glasgow", level: "School leaver", closes: null, start: "Autumn 2027", salary: null,
+    location: "Glasgow", level: "School leaver programme", closes: null, start: "Autumn 2027", salary: null,
     requirements: null,
     link: "https://www.grantthornton.co.uk/careers/early-careers-job-search/private-capital-audit-school-leaver-programme-autumn-2027---glasgow_trn27_1312/"
   },
@@ -46,13 +46,13 @@ export const ROLES = [
   },
   {
     employer: "Barclays", role: "Compliance Analyst Higher Apprenticeship", sector: "Finance & banking",
-    location: "Glasgow", level: "Higher apprenticeship", closes: "2026-11-27", start: "Aug 2027", salary: "£25,200",
+    location: "Glasgow", level: "Higher or degree apprenticeship", closes: "2026-11-27", start: "Aug 2027", salary: "£25,200",
     requirements: "Must be living in Scotland from 1 August 2027.",
     link: "https://search.jobs.barclays/job/glasgow/2027-compliance-analyst-higher-apprenticeship-programme-glasgow/13015/100411086160"
   },
   {
     employer: "Forvis Mazars", role: "Audit School Leaver (Mid Market)", sector: "Accountancy",
-    location: "Glasgow", level: "School leaver", closes: "2026-11-30", start: "Sep 2027", salary: null,
+    location: "Glasgow", level: "School leaver programme", closes: "2026-11-30", start: "Sep 2027", salary: null,
     requirements: "Maths and English at Grade 4/C or equivalent, plus 112 UCAS points.",
     link: "https://targetjobs.co.uk/jobs/audit-mid-market-school-leaver-glasgow-september-2027-256499"
   },
@@ -65,7 +65,7 @@ export const ROLES = [
   },
   {
     employer: "ScottishPower / SP Energy Networks", role: "Craft, Power Engineering and Graduate Apprenticeships", sector: "Engineering & energy",
-    location: "Central & Southern Scotland", level: "Several levels", notYetOpen: true, expected: "Last year's intake closed on 22 February",
+    location: "Central & Southern Scotland", level: "Several types", notYetOpen: true, expected: "Last year's intake closed on 22 February",
     link: "https://www.scottishpower.com/people_careers/careers/apprenticeship_training_programmes/graduate_degree_apprenticeship"
   },
   {

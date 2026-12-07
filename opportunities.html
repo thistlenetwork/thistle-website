@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Opportunities · The Thistle Network</title>
-<meta name="description" content="Apprenticeships open in Scotland right now, checked by apprentices. Members see every role, entry requirements and what's opening soon.">
+<meta name="description" content="Apprenticeships open in Scotland, checked by apprentices. Modern, Graduate and higher apprenticeships, school leaver programmes and more.">
 <link rel="canonical" href="https://thistle.network/opportunities">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="The Thistle Network">
 <meta property="og:title" content="Opportunities · The Thistle Network">
-<meta property="og:description" content="Apprenticeships open in Scotland right now, checked by apprentices. Members see every role, entry requirements and what's opening soon.">
+<meta property="og:description" content="Apprenticeships open in Scotland, checked by apprentices. Modern, Graduate and higher apprenticeships, school leaver programmes and more.">
 <meta property="og:url" content="https://thistle.network/opportunities">
 <meta property="og:image" content="https://thistle.network/assets/og-card.png">
 <meta property="og:image:width" content="1200">
@@ -24,36 +24,66 @@
 <link rel="stylesheet" href="fonts.css">
 <link rel="stylesheet" href="site.css">
 <style>
-  .unlock { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 24px; align-items: center; background: var(--surface); border: 1px solid var(--line); border-radius: 22px; padding: clamp(22px, 4vw, 36px); }
-  .unlock h2 { font-size: var(--s2); }
-  .unlock p { color: var(--muted); }
-  .unlock form { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
-  .unlock input { font: 600 1rem/1 var(--f-body); padding: 13px 18px; border-radius: 999px; border: 1px solid var(--line); background: var(--bg); color: var(--ink); min-width: 0; width: 15em; text-transform: uppercase; letter-spacing: .04em; }
-  .unlock input::placeholder { text-transform: none; letter-spacing: 0; color: var(--muted); }
-  .unlock .msg { flex-basis: 100%; font-size: .92rem; min-height: 1.4em; }
-  .unlock .msg.bad { color: #b3261e; }
-  :root[data-theme="dark"] .unlock .msg.bad { color: #f2b8b5; }
-  @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .unlock .msg.bad { color: #f2b8b5; } }
-  .unlock.member { background: var(--green-soft); border-color: transparent; }
+  [hidden] { display: none !important; }
+  :root { --red: #b3261e; }
+  :root[data-theme="dark"] { --red: #f2b8b5; }
+  @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --red: #f2b8b5; } }
+
+  .find { display: grid; grid-template-columns: minmax(0, 2fr) repeat(3, minmax(0, 1fr)); gap: 10px; margin-bottom: 8px; }
+  .find input, .find select { font: 500 1rem var(--f-body); color: var(--ink); background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 12px 14px; width: 100%; min-width: 0; }
+  .find input::placeholder { color: var(--muted); }
+  .count { color: var(--muted); margin: 18px 0 0; font-size: .95rem; }
+  .count button { margin-left: 6px; }
+
+  .group { margin-top: 44px; }
+  .group > h2 { font-size: var(--s2); margin-bottom: 4px; }
+  .group > p { color: var(--muted); margin-bottom: 16px; }
+
+  /* one line per role, using the events page's rows */
+  .role { display: block; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); }
+  .role + .role { margin-top: 10px; }
+  .role > summary, .role > .head { list-style: none; display: grid; grid-template-columns: 72px 1fr auto; gap: 20px; align-items: center; padding: 18px 22px; }
+  .role > summary { cursor: pointer; }
+  .role > summary::-webkit-details-marker { display: none; }
+  .role .date { text-align: center; border-right: 1px solid var(--line); padding-right: 18px; }
+  .role .date b { display: block; font: 800 var(--s3)/1 var(--f-num); color: var(--purple-text); }
+  .role .date small { display: block; font: 500 .75rem/1.3 var(--f-mono); color: var(--muted); text-transform: uppercase; letter-spacing: .06em; }
+  .role .date.word b { font-size: 1rem; line-height: 1.25; }
+  .role .who { font: 600 .9rem/1.2 var(--f-body); color: var(--muted); }
+  .role h3 { font-size: 1.2rem; letter-spacing: -0.02em; margin: 4px 0; }
+  .role .line { color: var(--muted); font-size: .95rem; }
+  .role .line .soon { color: var(--red); font-weight: 600; }
+  .role .line .done { color: var(--green); font-weight: 600; }
+  .role .more { font: 600 .9rem var(--f-body); color: var(--purple-text); white-space: nowrap; }
+  .role[open] .more::after { content: " ▴"; } .role:not([open]) .more::after { content: " ▾"; }
+  .role .body { padding: 0 22px 20px calc(72px + 20px + 22px); display: grid; gap: 14px; }
+  .role .body p { max-width: 68ch; }
+  .role .body dl { display: grid; grid-template-columns: max-content 1fr; gap: 6px 18px; margin: 0; font-size: .95rem; }
+  .role .body dt { color: var(--muted); }
+  .role .body dd { margin: 0; }
+  .role .acts { display: flex; flex-wrap: wrap; align-items: center; gap: 16px; }
+  .tick { display: inline-flex; align-items: center; gap: 8px; font-size: .95rem; cursor: pointer; }
+  .tick input { width: 18px; height: 18px; accent-color: var(--leaf); }
+  .plain-row { padding: 18px 22px; color: var(--muted); border: 1px dashed var(--line); border-radius: var(--radius); margin-top: 10px; }
+
+  .members { margin-top: 44px; background: var(--purple-soft); border-radius: 22px; padding: clamp(22px, 4vw, 34px); display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 340px); gap: 24px; align-items: center; }
+  .members h2 { font-size: var(--s2); margin-bottom: 8px; }
+  .members p { color: var(--muted); }
+  .members form { display: flex; gap: 8px; flex-wrap: wrap; }
+  .members input { flex: 1 1 10em; min-width: 0; font: 600 1rem var(--f-body); padding: 12px 14px; border-radius: 12px; border: 1px solid var(--line); background: var(--surface); color: var(--ink); text-transform: uppercase; letter-spacing: .05em; }
+  .members input::placeholder { text-transform: none; letter-spacing: 0; color: var(--muted); }
+  .members .msg { flex-basis: 100%; font-size: .9rem; min-height: 1.3em; color: var(--muted); }
+  .members .msg.bad { color: var(--red); }
   .linkish { background: none; border: 0; padding: 0; font: inherit; color: var(--purple-text); text-decoration: underline; cursor: pointer; }
-  .event .date.rolling b { font-size: 1rem; line-height: 1.2; }
-  .event .role-status { font: 600 .78rem/1 var(--f-mono); color: var(--green); }
-  .event .role-status.soon { color: #b3261e; }
-  :root[data-theme="dark"] .event .role-status.soon { color: #f2b8b5; }
-  @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .event .role-status.soon { color: #f2b8b5; } }
-  .event .reqs { margin-top: 8px; color: var(--ink); font-size: .92rem; max-width: 70ch; }
-  .event .status { display: flex; flex-direction: column; align-items: flex-end; gap: 10px; }
-  .applied { display: inline-flex; align-items: center; gap: 8px; font: 500 .88rem/1 var(--f-body); color: var(--muted); cursor: pointer; }
-  .applied input { width: 18px; height: 18px; accent-color: var(--leaf); }
-  .event.is-applied { opacity: .7; }
-  .more-row { text-align: center; padding: 26px; border: 1px dashed var(--line); border-radius: var(--radius); color: var(--muted); }
-  .more-row b { color: var(--ink); }
-  .filters { display: flex; flex-direction: column; gap: 12px; margin-bottom: 28px; }
-  .filters .toolbar { margin: 0; }
-  .filters .label { font: 600 .85rem/1 var(--f-mono); color: var(--muted); min-width: 5.5em; }
-  .note { margin-top: 20px; color: var(--muted); font-size: .9rem; }
-  @media (max-width: 760px) { .unlock { grid-template-columns: 1fr; } .unlock input { width: 100%; flex: 1 1 12em; } }
-  @media (max-width: 600px) { .event .status { align-items: flex-start; } .filters .label { min-width: 0; flex-basis: 100%; } }
+  .fine-print { margin-top: 28px; color: var(--muted); font-size: .9rem; }
+
+  @media (max-width: 820px) { .find { grid-template-columns: 1fr 1fr; } .find input { grid-column: 1 / -1; } .members { grid-template-columns: 1fr; } }
+  @media (max-width: 600px) {
+    .role > summary, .role > .head { grid-template-columns: 56px 1fr; gap: 14px; padding: 16px; }
+    .role .date { padding-right: 12px; }
+    .role .more { grid-column: 2; }
+    .role .body { padding: 0 16px 18px; }
+  }
 </style>
 </head>
 <body data-page="opportunities">
@@ -62,9 +92,9 @@
     <div class="wrap">
       <div class="stack rise">
         <span class="eyebrow">Opportunities</span>
-        <h1>Apprenticeships open in Scotland right now<span class="green">.</span></h1>
-        <p class="lede">Every role here is checked by our team against the employer's own page before it goes up.</p>
-        <p class="proof" id="proof">Loading roles…</p>
+        <h1>Apprenticeships open in Scotland<span class="green">.</span></h1>
+        <p class="lede">We check every role against the employer's own page before it goes up here, so you're not chasing adverts that closed weeks ago.</p>
+        <p class="proof" id="proof">&nbsp;</p>
       </div>
       <img class="hero-emblem logo-l" src="assets/emblem-light.png" alt=""><img class="hero-emblem logo-d" src="assets/emblem-dark.png" alt="">
     </div>
@@ -72,160 +102,150 @@
 
   <section class="band">
     <div class="wrap">
-      <div class="unlock" id="unlock">
-        <div class="stack">
-          <span class="eyebrow">For members</span>
-          <h2>See every role, not just the next few.</h2>
-          <p>Members get the full list with filters, entry requirements, salaries and what's opening soon. The code is pinned in the members' group chat.</p>
+      <div id="finder" hidden>
+        <div class="find" role="search">
+          <label class="sr-only" for="q">Search roles</label><input id="q" type="search" placeholder="Search by role, employer or subject">
+          <label class="sr-only" for="f-where">Where</label><select id="f-where"></select>
+          <label class="sr-only" for="f-type">Type</label><select id="f-type"></select>
+          <label class="sr-only" for="f-sector">Sector</label><select id="f-sector"></select>
         </div>
-        <form id="code-form" novalidate>
-          <label class="sr-only" for="code">Member code</label>
-          <input id="code" name="code" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="Member code" required>
-          <button class="btn btn-purple" type="submit">Unlock</button>
-          <p class="msg" id="code-msg" role="status"></p>
-          <p style="font-size:.92rem">Not a member yet? <a href="join">Join free</a>.</p>
-        </form>
+        <p class="count" id="count" role="status"></p>
       </div>
-    </div>
-  </section>
-
-  <section class="band" style="padding-top:0;border-top:0">
-    <div class="wrap">
-      <div class="section-head"><span class="eyebrow" id="list-eyebrow">Closing soonest</span><h2 id="list-title">Apply before these close.</h2></div>
-      <div class="filters" id="filters" hidden></div>
-      <div class="event-list" id="list"><div class="empty">Loading roles…</div></div>
-      <p class="note" id="checked"></p>
-    </div>
-  </section>
-
-  <section class="band" id="later-band" hidden>
-    <div class="wrap">
-      <div class="section-head"><span class="eyebrow">Not open yet</span><h2>Get ready for these.</h2><p class="lede">Based on when they opened last year. Dates can move, so check the employer's page too.</p></div>
-      <div class="event-list" id="later"></div>
-    </div>
-  </section>
-
-  <section class="band">
-    <div class="wrap">
-      <div class="cta">
-        <div><h2>Applying for apprenticeships?</h2><p>Join the aspiring apprentice community for help with applications, assessment centres and interviews, from people who've been through it.</p></div>
-        <a class="btn btn-primary" href="join">Join free</a>
-      </div>
+      <div id="list"><p class="count">Loading roles…</p></div>
+      <div id="members"></div>
+      <p class="fine-print" id="checked"></p>
     </div>
   </section>
 </main>
 <script src="stats.js"></script>
 <script src="site.js"></script>
 <script>
-  const { esc, store, icon } = TN;
+  const { esc, store } = TN;
   const MONTHS = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
-  const long = (iso) => new Date(iso + "T12:00:00").toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" });
-  const state = { sector: "all", level: "all", place: "all" };
-  let data = null;
+  const FULL = { Jan: "January", Feb: "February", Mar: "March", Apr: "April", Jun: "June", Jul: "July", Aug: "August", Sep: "September", Oct: "October", Nov: "November", Dec: "December" };
+  const d = (iso) => new Date(iso + "T12:00:00");
+  const longDate = (iso) => d(iso).toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" });
+  const closeWords = (iso) => d(iso).toLocaleDateString("en-GB", { weekday: "short", day: "numeric", month: "short" });
+  const startWords = (s) => s ? s.replace(/\b(Jan|Feb|Mar|Apr|Jun|Jul|Aug|Sep|Oct|Nov|Dec)\b/, (m) => FULL[m]) : "";
+  const places = (r) => (r.location || "").split(/,\s*/).filter(Boolean);
   const applied = new Set(store.get("applied", []));
+  const S = { q: "", where: "", type: "", sector: "" };
+  let data = null, all = [];
 
-  const dateBox = (r) => {
-    if (!r.closes) return `<div class="date rolling"><b>Rolling</b><small>no fixed date</small></div>`;
-    const d = new Date(r.closes + "T12:00:00");
-    return `<div class="date"><b>${d.getDate()}</b><small>${MONTHS[d.getMonth()]}${d.getFullYear() !== new Date().getFullYear() ? ` ${d.getFullYear()}` : ""}</small></div>`;
+  const dateBlock = (r) => {
+    if (r.later) return `<div class="date word"><b>Soon</b><small>not open</small></div>`;
+    if (!r.closes) return `<div class="date word"><b>Open</b><small>no date</small></div>`;
+    const x = d(r.closes);
+    return `<div class="date"><b>${x.getDate()}</b><small>${MONTHS[x.getMonth()]}${x.getFullYear() !== new Date().getFullYear() ? ` ${x.getFullYear()}` : ""}</small></div>`;
   };
-  const statusLine = (r) => {
-    if (!r.closes) return `<span class="role-status">Open · rolling, so apply early</span>`;
-    if (r.status === "Closing soon") return `<span class="role-status soon">Closes ${r.daysLeft === 0 ? "today" : r.daysLeft === 1 ? "tomorrow" : `in ${r.daysLeft} days`}</span>`;
-    return `<span class="role-status">Open · closes ${esc(long(r.closes))}</span>`;
+  const whenWords = (r) => {
+    if (r.later) return esc(r.expected);
+    if (!r.closes) return "No closing date, so apply early";
+    if (r.daysLeft <= 7) return `<span class="soon">Closes ${r.daysLeft === 0 ? "today" : r.daysLeft === 1 ? "tomorrow" : closeWords(r.closes)}</span>`;
+    return `Closes ${closeWords(r.closes)}`;
   };
 
-  // public preview: employer, role and closing date only
-  const teaserRow = (r) => `<article class="event">${dateBox(r)}
-    <div class="event-main"><span class="event-who pill-plain">${esc(r.employer)}</span><h3>${esc(r.role)}</h3>${statusLine(r)}</div>
-    <div class="status"><span class="pill pill-plain">${esc(r.sector)}</span></div></article>`;
+  // public rows: employer, role and closing date, nothing else
+  const shortRow = (r) => `<div class="role"><div class="head">${dateBlock(r)}
+    <div><div class="who">${esc(r.employer)}</div><h3>${esc(r.role)}</h3><div class="line">${whenWords(r)}</div></div></div></div>`;
 
-  // members: everything, with the apply link and an "applied" tick saved on this device
+  // members' rows open up to show the detail
   const fullRow = (r) => {
-    const facts = [r.location, r.level, r.start && `Starts ${r.start}`, r.salary].filter(Boolean).map((f) => `<span>${esc(f)}</span>`).join("");
-    const on = applied.has(r.link);
-    return `<article class="event${on ? " is-applied" : ""}">${dateBox(r)}
-      <div class="event-main"><span class="event-who pill-plain">${esc(r.employer)} · ${esc(r.sector)}</span><h3>${esc(r.role)}</h3>${statusLine(r)}
-        <div class="facts">${facts}</div>${r.requirements ? `<p class="reqs">${esc(r.requirements)}</p>` : ""}</div>
-      <div class="status"><a class="btn btn-ghost" href="${esc(r.link)}" target="_blank" rel="noopener">Apply<span class="sr-only"> to ${esc(r.employer)}, ${esc(r.role)} (opens in a new tab)</span></a>
-        <label class="applied"><input type="checkbox" data-applied="${esc(r.link)}"${on ? " checked" : ""}>I've applied</label></div></article>`;
+    const isA = applied.has(r.link);
+    const line = [r.location, r.level].filter(Boolean).map(esc).join(" · ");
+    const facts = [["Where", r.location], ["Type", r.level], ["Sector", r.sector], ["Starts", startWords(r.start)], ["Pay", r.salary]].filter(([, v]) => v)
+      .map(([k, v]) => `<dt>${k}</dt><dd>${esc(v)}</dd>`).join("");
+    return `<details class="role"><summary>${dateBlock(r)}
+      <div><div class="who">${esc(r.employer)}</div><h3>${esc(r.role)}</h3><div class="line">${line} · ${whenWords(r)}${isA ? ` · <span class="done">Applied</span>` : ""}</div></div>
+      <span class="more">Details</span></summary>
+      <div class="body">${r.requirements ? `<p>${esc(r.requirements)}</p>` : ""}<dl>${facts}</dl>
+        <div class="acts"><a class="btn ${r.later ? "btn-ghost" : "btn-primary"}" href="${esc(r.link)}" target="_blank" rel="noopener">${r.later ? "Employer's page" : "Apply on their site"}<span class="sr-only"> for ${esc(r.role)} at ${esc(r.employer)} (opens in a new tab)</span></a>
+          ${r.later ? "" : `<label class="tick"><input type="checkbox" data-applied="${esc(r.link)}"${isA ? " checked" : ""}>I've applied</label>`}</div></div></details>`;
   };
-  const laterRow = (r) => `<article class="event"><div class="date rolling"><b>Soon</b><small>not open yet</small></div>
-    <div class="event-main"><span class="event-who pill-plain">${esc(r.employer)} · ${esc(r.sector)}</span><h3>${esc(r.role)}</h3><span class="role-status">${esc(r.expected)}</span>
-      <div class="facts"><span>${esc(r.location)}</span><span>${esc(r.level)}</span></div></div>
-    <div class="status"><a class="btn btn-ghost" href="${esc(r.link)}" target="_blank" rel="noopener">Their page<span class="sr-only"> for ${esc(r.employer)} (opens in a new tab)</span></a></div></article>`;
 
-  const chips = (key, label, values) => values.length < 2 ? "" :
-    `<div class="toolbar" role="group" aria-label="${label}"><span class="label">${label}</span>${[["all", "All"], ...values.map((v) => [v, v])]
-      .map(([v, l]) => `<button class="chip" type="button" data-f="${key}" data-v="${esc(v)}" aria-pressed="${state[key] === v}">${esc(l)}</button>`).join("")}</div>`;
-  const places = (r) => r.location.split(/,\s*/);
+  const groups = (rows) => [
+    ["Closing this week", "Get these in first.", rows.filter((r) => !r.later && r.closes && r.daysLeft <= 7)],
+    ["Closing later", "", rows.filter((r) => !r.later && r.closes && r.daysLeft > 7)],
+    ["No closing date", "These close when they've found enough people, so earlier is better.", rows.filter((r) => !r.later && !r.closes)],
+    ["Not open yet", "Based on when they opened last year. Dates can move, so keep an eye on the employer's page.", rows.filter((r) => r.later)]
+  ].filter(([, , g]) => g.length);
+
+  const membersBox = (more) => `<div class="members"><div><h2>${more} for members.</h2>
+      <p>Members can search every role, see entry requirements and pay, and see what's opening soon. The code is pinned in the members' group chat.</p></div>
+    <form id="codeform" novalidate><label class="sr-only" for="code">Member code</label><input id="code" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="Member code">
+      <button class="btn btn-purple" type="submit">Unlock</button><p class="msg" id="codemsg" role="status">Not a member? <a href="join">Join free</a>.</p></form></div>`;
+
+  const options = (el, label, values, cur) => { el.innerHTML = `<option value="">${label}</option>` + values.map((v) => `<option${v === cur ? " selected" : ""}>${esc(v)}</option>`).join(""); };
 
   const render = () => {
-    const s = data.summary, list = document.getElementById("list");
-    document.getElementById("proof").innerHTML = `<b>${s.open}</b> open ${s.open === 1 ? "role" : "roles"} from <b>${s.employers}</b> ${s.employers === 1 ? "employer" : "employers"}${s.notYetOpen ? `, and <b>${s.notYetOpen}</b> more expected soon` : ""}.`;
-    document.getElementById("checked").textContent = `Listings last checked on ${long(s.checked)}. Always check the closing date on the employer's page before you apply.`;
-    const box = document.getElementById("unlock");
+    const s = data.summary;
+    document.getElementById("proof").innerHTML = `<b>${s.open}</b> open right now from <b>${s.employers}</b> employers${s.notYetOpen ? `, and <b>${s.notYetOpen}</b> more expected soon` : ""}.`;
+    document.getElementById("checked").textContent = `Last checked on ${longDate(s.checked)}. Closing dates can change, so check the employer's page before you apply.`;
+    const list = document.getElementById("list");
 
     if (!data.member) {
-      const more = s.open - data.roles.length;
-      list.innerHTML = data.roles.length
-        ? data.roles.map(teaserRow).join("") + (more > 0 || s.notYetOpen ? `<div class="more-row"><b>${more > 0 ? `${more} more open ${more === 1 ? "role" : "roles"}` : ""}${more > 0 && s.notYetOpen ? " and " : ""}${s.notYetOpen ? `${s.notYetOpen} opening soon` : ""}</b> for members, with entry requirements, salaries and apply links.</div>` : "")
-        : `<div class="empty">Nothing open right now. New roles are added as soon as they've been checked.</div>`;
+      list.innerHTML = `<div class="group" style="margin-top:0"><h2>Closing soonest</h2><p>The next ${data.roles.length} to close.</p>${data.roles.map(shortRow).join("")}</div>`;
+      const more = Math.max(0, s.open - data.roles.length);
+      const moreWords = [more && `${more} more ${more === 1 ? "role" : "roles"}`, s.notYetOpen && `${s.notYetOpen} opening soon`].filter(Boolean).join(" and ");
+      document.getElementById("members").innerHTML = membersBox(moreWords ? moreWords.charAt(0).toUpperCase() + moreWords.slice(1) : "Everything");
+      bindCode();
       return;
     }
 
-    box.classList.add("member");
-    box.innerHTML = `<div class="stack"><span class="eyebrow">Members' view</span><h2>You're seeing every role.</h2><p>Tick "I've applied" to keep track. Your ticks are saved on this device only.</p></div>
-      <div><button class="linkish" type="button" id="lock">Leave members' view</button></div>`;
-    document.getElementById("list-eyebrow").textContent = "All open roles";
-    document.getElementById("list-title").textContent = "Every role, closing soonest first.";
+    document.getElementById("finder").hidden = false;
+    document.getElementById("members").innerHTML = `<p class="fine-print">You're in the members' view. Ticks are saved on this device only. <button class="linkish" type="button" id="lock">Leave the members' view</button></p>`;
+    const q = S.q.trim().toLowerCase();
+    const rows = all.filter((r) => (!q || q.split(/\s+/).every((w) => [r.employer, r.role, r.sector, r.location, r.level, r.requirements].join(" ").toLowerCase().includes(w)))
+      && (!S.where || places(r).includes(S.where)) && (!S.type || r.level === S.type) && (!S.sector || r.sector === S.sector));
+    const any = S.q || S.where || S.type || S.sector;
+    document.getElementById("count").innerHTML = `${rows.length} of ${all.length} ${all.length === 1 ? "role" : "roles"}${any ? `<button class="linkish" type="button" id="reset">Clear search</button>` : ""}`;
+    const g = groups(rows);
+    list.innerHTML = g.length ? g.map(([h, p, rs], i) => `<div class="group"${i ? "" : ' style="margin-top:28px"'}><h2>${h}</h2>${p ? `<p>${p}</p>` : ""}${rs.map(fullRow).join("")}</div>`).join("")
+      : `<div class="plain-row" style="margin-top:28px">Nothing matches that. Try a different word or clear the search.</div>`;
+  };
 
-    const roles = data.roles;
-    const f = document.getElementById("filters");
-    f.innerHTML = chips("sector", "Sector", [...new Set(roles.map((r) => r.sector))])
-      + chips("place", "Where", [...new Set(roles.flatMap(places))])
-      + chips("level", "Level", [...new Set(roles.map((r) => r.level))]);
-    f.hidden = !f.innerHTML;
-    const shown = roles.filter((r) => (state.sector === "all" || r.sector === state.sector)
-      && (state.place === "all" || places(r).includes(state.place))
-      && (state.level === "all" || r.level === state.level));
-    list.innerHTML = shown.length ? shown.map(fullRow).join("") : `<div class="empty">No open roles match those filters.</div>`;
-
-    const later = document.getElementById("later");
-    later.innerHTML = data.later.map(laterRow).join("");
-    document.getElementById("later-band").hidden = !data.later.length;
+  const bindCode = () => {
+    const f = document.getElementById("codeform");
+    f.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const input = document.getElementById("code"), msg = document.getElementById("codemsg"), btn = f.querySelector("button");
+      if (!input.value.trim()) { msg.className = "msg bad"; msg.textContent = "Type the member code first."; input.focus(); return; }
+      btn.disabled = true; msg.className = "msg"; msg.textContent = "Checking…";
+      fetch("/api/unlock", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ code: input.value }), credentials: "same-origin" })
+        .then((r) => { if (r.ok) return load(); msg.className = "msg bad"; msg.textContent = "That's not the current code. Check the one pinned in the group chat."; input.select(); })
+        .catch(() => { msg.className = "msg bad"; msg.textContent = "Couldn't check the code just now. Try again in a minute."; })
+        .finally(() => { btn.disabled = false; });
+    });
   };
 
   const load = () => fetch("/api/roles", { credentials: "same-origin" })
     .then((r) => { if (!r.ok) throw new Error(r.status); return r.json(); })
-    .then((j) => { data = j; render(); })
-    .catch(() => { document.getElementById("list").innerHTML = `<div class="empty">Roles didn't load. Refresh the page to try again.</div>`; document.getElementById("proof").textContent = ""; });
+    .then((j) => {
+      data = j;
+      if (j.member) {
+        all = [...j.roles, ...j.later.map((r) => ({ ...r, later: true }))];
+        options(document.getElementById("f-where"), "Anywhere", [...new Set(all.flatMap(places))].sort(), S.where);
+        options(document.getElementById("f-type"), "Any type", [...new Set(all.map((r) => r.level))].sort(), S.type);
+        options(document.getElementById("f-sector"), "Any sector", [...new Set(all.map((r) => r.sector))].sort(), S.sector);
+      }
+      render();
+    })
+    .catch(() => { document.getElementById("list").innerHTML = `<p class="count">The roles didn't load. Refresh the page to try again.</p>`; });
 
-  document.getElementById("code-form").addEventListener("submit", (e) => {
-    e.preventDefault();
-    const input = document.getElementById("code"), msg = document.getElementById("code-msg"), btn = e.target.querySelector("button");
-    if (!input.value.trim()) { msg.className = "msg bad"; msg.textContent = "Enter the member code first."; input.focus(); return; }
-    btn.disabled = true; msg.className = "msg"; msg.textContent = "Checking…";
-    fetch("/api/unlock", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ code: input.value }), credentials: "same-origin" })
-      .then((r) => {
-        if (r.ok) { TN.toast("Unlocked. Welcome in!"); return load(); }
-        msg.className = "msg bad"; msg.textContent = "That code didn't work. Check the latest one pinned in the group chat."; input.select();
-      })
-      .catch(() => { msg.className = "msg bad"; msg.textContent = "Couldn't check the code. Try again in a moment."; })
-      .finally(() => { btn.disabled = false; });
-  });
-
-  document.addEventListener("click", (e) => {
-    const c = e.target.closest("[data-f]");
-    if (c) { state[c.dataset.f] = c.dataset.v; render(); return; }
-    if (e.target.closest("#lock")) fetch("/api/unlock", { method: "DELETE", credentials: "same-origin" }).then(() => location.reload());
-  });
+  document.getElementById("q").addEventListener("input", (e) => { S.q = e.target.value; render(); });
+  [["f-where", "where"], ["f-type", "type"], ["f-sector", "sector"]].forEach(([id, k]) => document.getElementById(id).addEventListener("change", (e) => { S[k] = e.target.value; render(); }));
   document.addEventListener("change", (e) => {
     const box = e.target.closest("[data-applied]");
     if (!box) return;
-    box.checked ? applied.add(box.dataset.applied) : applied.delete(box.dataset.applied);
+    const id = box.dataset.applied;
+    box.checked ? applied.add(id) : applied.delete(id);
     store.set("applied", [...applied]);
-    box.closest(".event").classList.toggle("is-applied", box.checked);
+    render();
+    [...document.querySelectorAll("details.role")].find((x) => x.querySelector(`[data-applied="${CSS.escape(id)}"]`))?.setAttribute("open", "");
+  });
+  document.addEventListener("click", (e) => {
+    if (e.target.closest("#reset")) { Object.keys(S).forEach((k) => { S[k] = ""; }); document.getElementById("q").value = ""; load(); }
+    else if (e.target.closest("#lock")) fetch("/api/unlock", { method: "DELETE", credentials: "same-origin" }).then(() => location.reload());
   });
 
   load();
