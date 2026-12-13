@@ -14,7 +14,7 @@
   const PARTNERS = [
     { name: "Developing the Young Workforce", href: "https://dyw.scot/pledge", img: "assets/dyw-pledge-partner-badge.png", imgDark: "assets/dyw-pledge-partner-badge-white.png", w: 470, h: 142,
       alt: "Developing the Young Workforce – Proud to be a Pledge Partner", footer: true },
-    { name: "ILI Group", href: "https://www.ili-energy.com", img: "assets/ili-group-logo.webp", w: 640, h: 342, alt: "ILI Group" },
+    { name: "ILI Group", href: "https://www.ili-energy.com", img: "assets/ili-group-logo.webp", w: 640, h: 333, alt: "ILI Group" },
   ];
   const partnerLogo = (p) => `<a class="partner-logo" href="${p.href}" target="_blank" rel="noopener">${p.img
     ? (p.imgDark
