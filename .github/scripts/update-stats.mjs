@@ -10,13 +10,14 @@ const ZITE_API = "https://tables.zite.com/api/v1";
 const CONNECT_BASE = "1c5e979aea997150"; // Thistle Connect (current apprentices)
 const ASPIRE_BASE = "89997b017e6613b8"; // Thistle Aspire (aspiring apprentices)
 
-// Tidies the free-text answers (spellings of employers, places, providers). Employers with
+// Tidies the free-text answers (spellings of employers, places, providers), so each one counts once.
+// Where someone lists more than one place or provider, only the first counts. Employers with
 // fewer than 2 members are counted but never named.
 const CONNECT_SQL = String.raw`WITH raw AS (
   SELECT created_at,
     regexp_replace(TRIM(COALESCE("Company", '')), '\s+', ' ', 'g') AS c,
     LOWER(regexp_replace(TRIM(COALESCE("Location", '')), '\s+', ' ', 'g')) AS l,
-    LOWER(regexp_replace(TRIM(COALESCE("Learning Provider", '')), '\s+', ' ', 'g')) AS p,
+    TRIM(split_part(LOWER(regexp_replace(TRIM(COALESCE("Learning Provider", '')), '\s+', ' ', 'g')), ',', 1)) AS p,
     LOWER(TRIM(COALESCE("Apprenticeship Role", ''))) AS r,
     LOWER(TRIM(COALESCE("How Did You Hear About Us", ''))) AS s,
     "Apprenticeship Type" AS route
@@ -40,7 +41,7 @@ const CONNECT_SQL = String.raw`WITH raw AS (
       ELSE c END AS company,
     CASE
       WHEN l = '' THEN NULL
-      WHEN l = 'glasgow edinburgh' THEN 'Glasgow'
+      WHEN l ~ '^(glasgow|edinburgh|aberdeen|dundee|stirling|perth|inverness)[ ,/&]' THEN INITCAP(substring(l from '^(glasgow|edinburgh|aberdeen|dundee|stirling|perth|inverness)'))
       WHEN l IN ('aberdeen', 'aberdeenshire') THEN 'Aberdeen'
       WHEN l IN ('larlhall', 'larkhall') THEN 'Larkhall'
       ELSE INITCAP(l) END AS place,
@@ -54,9 +55,11 @@ const CONNECT_SQL = String.raw`WITH raw AS (
       WHEN p LIKE 'uhi%' THEN 'UHI'
       WHEN p LIKE '%napier%' THEN 'Edinburgh Napier University'
       WHEN p LIKE 'carousel%' THEN 'Carousel Training'
-      WHEN p = 'bpp' THEN 'BPP'
+      WHEN p IN ('bpp', 'bbp') THEN 'BPP'
+      WHEN p LIKE '%dundee%' AND p LIKE '%univ%' THEN 'University of Dundee'
+      WHEN p IN ('icas', 'cisi', 'cipd', 'aat', 'acca', 'cima') THEN UPPER(p)
       WHEN p = 'qa' THEN 'QA'
-      ELSE INITCAP(p) END AS provider,
+      ELSE replace(replace(INITCAP(p), ' Of ', ' of '), ' And ', ' and ') END AS provider,
     CASE
       WHEN r ~ '(software|technology|cyber security|developer|data |it support|systems engineer|program)' THEN 'Technology'
       WHEN r ~ '(accounting|accountancy|audit)' THEN 'Accountancy'
