@@ -412,6 +412,7 @@ html.form-open { overflow: hidden; }
 .m-land { fill: color-mix(in srgb, var(--purple-text) 10%, transparent); stroke: color-mix(in srgb, var(--purple-text) 35%, transparent); stroke-width: 1; }
 .m-dots circle { fill: var(--green); stroke: var(--bg); stroke-width: 2; cursor: pointer; transition: r .15s ease; }
 .m-dots circle:hover, .m-dots circle.active, .m-dots circle:focus-visible { r: 12; outline: none; }
+.m-dots circle:focus { outline: none; }
 .m-dots circle:focus-visible { stroke: var(--purple-text); stroke-width: 3; }
 .m-tip { opacity: 0; pointer-events: none; transition: opacity .15s ease; }
 .m-tip.on { opacity: 1; }

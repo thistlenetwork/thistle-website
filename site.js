@@ -270,7 +270,8 @@
       const [lat, lon] = PLACE_COORDS[n];
       return `<circle cx="${((lon - MIN_X) * K * SX).toFixed(1)}" cy="${((MAX_Y - lat) * SX).toFixed(1)}" r="9" tabindex="0" role="button" aria-label="${esc(n)}" data-place="${esc(n)}"></circle>`;
     }).join("");
-    map.querySelector("title").textContent = names.length ? `Map of Scotland with members in ${names.join(", ")}` : "Map of Scotland";
+    // the description goes in aria-label, which screen readers read out but browsers don't show as a hover tooltip
+    map.setAttribute("aria-label", names.length ? `Map of Scotland with members in ${names.join(", ")}` : "Map of Scotland");
     const all = [...dots.querySelectorAll("[data-place]")];
     let pinned = null;
     const show = (dot) => {
