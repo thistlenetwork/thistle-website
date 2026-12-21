@@ -217,6 +217,91 @@
     }).catch(() => { nextBox.innerHTML = `<p class="lede">Events didn't load. Refresh the page to try again.</p>`; });
   }
 
+  // Member map on the About page: a dot for each town or city on the sign-up form (names only, no numbers).
+  // To place a new town, add its latitude and longitude here; until then it's left off the map.
+  const PLACE_COORDS = {
+    Aberdeen: [57.15, -2.09], Airdrie: [55.87, -3.98], Alloa: [56.12, -3.79], Arbroath: [56.56, -2.58], Armadale: [55.90, -3.70], Aviemore: [57.19, -3.83],
+    Ayr: [55.46, -4.63], Balloch: [56.00, -4.58], Banff: [57.67, -2.52], Bathgate: [55.90, -3.64], Bearsden: [55.92, -4.33], Brechin: [56.73, -2.66],
+    Buckie: [57.68, -2.96], Cambuslang: [55.81, -4.16], Carluke: [55.74, -3.84], Carnoustie: [56.50, -2.71], Clydebank: [55.90, -4.40], Coatbridge: [55.86, -4.03],
+    Crieff: [56.37, -3.84], Cumbernauld: [55.95, -3.99], Dalkeith: [55.89, -3.07], Dumbarton: [55.94, -4.57], Dumfries: [55.07, -3.61], Dunbar: [56.00, -2.52],
+    Dundee: [56.46, -2.97], Dunfermline: [56.07, -3.45], Dunoon: [55.95, -4.93], "East Kilbride": [55.76, -4.18], Edinburgh: [55.95, -3.19], Elgin: [57.65, -3.32],
+    Ellon: [57.37, -2.07], Falkirk: [56.00, -3.78], Forfar: [56.64, -2.89], Forres: [57.61, -3.61], "Fort William": [56.82, -5.11], Fraserburgh: [57.69, -2.00],
+    Galashiels: [55.62, -2.81], Glasgow: [55.86, -4.25], Glenrothes: [56.20, -3.18], Gourock: [55.96, -4.82], Grangemouth: [56.01, -3.72], Greenock: [55.95, -4.76],
+    Haddington: [55.96, -2.78], Hamilton: [55.78, -4.04], Hawick: [55.42, -2.79], Helensburgh: [56.00, -4.73], Huntly: [57.45, -2.79], Inverness: [57.48, -4.22],
+    Inverurie: [57.28, -2.38], Irvine: [55.61, -4.67], Johnstone: [55.83, -4.52], Keith: [57.54, -2.95], Kilmarnock: [55.61, -4.50], Kirkcaldy: [56.11, -3.16],
+    Kirkintilloch: [55.94, -4.15], Kirkwall: [58.98, -2.96], Lanark: [55.67, -3.78], Largs: [55.79, -4.87], Larkhall: [55.74, -3.97], Lerwick: [60.15, -1.15],
+    Linlithgow: [55.98, -3.60], Livingston: [55.89, -3.52], Milngavie: [55.94, -4.32], Montrose: [56.71, -2.47], Motherwell: [55.79, -3.99], Musselburgh: [55.94, -3.05],
+    Nairn: [57.59, -3.87], "North Berwick": [56.06, -2.72], Oban: [56.41, -5.47], Paisley: [55.85, -4.42], Peebles: [55.65, -3.19], Penicuik: [55.83, -3.22],
+    Perth: [56.40, -3.43], Peterhead: [57.51, -1.80], Pitlochry: [56.70, -3.73], "Port Glasgow": [55.93, -4.69], Prestwick: [55.50, -4.61], Renfrew: [55.87, -4.39],
+    Rutherglen: [55.83, -4.21], "St Andrews": [56.34, -2.80], Stirling: [56.12, -3.94], Stonehaven: [56.96, -2.21], Stornoway: [58.21, -6.39], Thurso: [58.59, -3.52],
+    Troon: [55.54, -4.66], Westhill: [57.15, -2.28], Wick: [58.44, -3.09], Wishaw: [55.77, -3.92],
+  };
+  const map = document.querySelector("[data-member-map]");
+  if (map) {
+    const K = Math.cos(57 * Math.PI / 180), SX = 137.705884, MIN_X = -8.7, MAX_Y = 60.9;
+    const names = ((window.TN_STATS || {}).placeNames || []).filter((n) => PLACE_COORDS[n]);
+    const dots = map.querySelector(".m-dots"), tip = map.querySelector(".m-tip"), box = tip.querySelector("rect"), txt = tip.querySelector("text");
+    dots.innerHTML = names.map((n) => {
+      const [lat, lon] = PLACE_COORDS[n];
+      return `<circle cx="${((lon - MIN_X) * K * SX).toFixed(1)}" cy="${((MAX_Y - lat) * SX).toFixed(1)}" r="9" tabindex="0" role="button" aria-label="${esc(n)}" data-place="${esc(n)}"></circle>`;
+    }).join("");
+    // the description goes in aria-label, which screen readers read out but browsers don't show as a hover tooltip
+    map.setAttribute("aria-label", names.length ? `Map of Scotland with members in ${names.join(", ")}` : "Map of Scotland");
+    const all = [...dots.querySelectorAll("[data-place]")];
+    let pinned = null;
+    const show = (dot) => {
+      const x = +dot.getAttribute("cx"), y = +dot.getAttribute("cy");
+      txt.textContent = dot.dataset.place;
+      const w = txt.getComputedTextLength() + 24, h = 34, W = map.viewBox.baseVal.width;
+      const left = Math.min(Math.max(x - w / 2, 4), W - w - 4), top = y - h - 14;
+      box.setAttribute("x", left); box.setAttribute("y", top); box.setAttribute("width", w); box.setAttribute("height", h);
+      txt.setAttribute("x", left + w / 2); txt.setAttribute("y", top + h / 2 + 6);
+      tip.classList.add("on"); all.forEach((d) => d.classList.toggle("active", d === dot));
+    };
+    const hide = () => { pinned = null; tip.classList.remove("on"); all.forEach((d) => d.classList.remove("active")); };
+    // a tap picks the nearest dot, so the close-together ones round Glasgow and Edinburgh are easy to hit on a phone
+    const nearest = (e) => {
+      const pt = map.createSVGPoint(); pt.x = e.clientX; pt.y = e.clientY;
+      const p = pt.matrixTransform(map.getScreenCTM().inverse());
+      let best = null, bd = 900; // within 30 map units
+      all.forEach((d) => { const dx = d.getAttribute("cx") - p.x, dy = d.getAttribute("cy") - p.y, dist = dx * dx + dy * dy; if (dist < bd) { bd = dist; best = d; } });
+      return best;
+    };
+    map.addEventListener("click", (e) => { const d = nearest(e); if (d) { pinned = d; show(d); } else hide(); });
+    map.addEventListener("pointermove", (e) => { if (e.pointerType !== "mouse") return; const d = e.target.closest("[data-place]"); if (d) show(d); else if (pinned) show(pinned); else hide(); });
+    map.addEventListener("pointerleave", () => { if (pinned) show(pinned); else hide(); });
+    map.addEventListener("focusin", (e) => { const d = e.target.closest("[data-place]"); if (d) show(d); });
+    map.addEventListener("keydown", (e) => { const d = e.target.closest("[data-place]"); if (d && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); pinned = d; show(d); } if (e.key === "Escape") hide(); });
+    document.addEventListener("click", (e) => { if (!map.contains(e.target)) hide(); });
+
+    // heading runs through every place, north to south, lighting each dot as it goes, then settles on "across Scotland"
+    const swap = document.querySelector("[data-map-swap]");
+    const order = [...all].sort((a, b) => a.getAttribute("cy") - b.getAttribute("cy"));
+    if (swap && order.length > 1 && "IntersectionObserver" in window && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      let timer = null, i = 0, done = false;
+      const say = (t) => { swap.textContent = t; swap.classList.remove("in"); void swap.offsetWidth; swap.classList.add("in"); };
+      const finish = () => {
+        if (done) return; done = true; clearInterval(timer);
+        map.classList.remove("filling"); order.forEach((d) => d.classList.remove("lit", "active"));
+        say("across Scotland");
+      };
+      const step = () => {
+        if (i >= order.length) return finish();
+        const d = order[i++];
+        order.forEach((o) => o.classList.remove("active"));
+        d.classList.add("lit", "active");
+        say("in " + d.dataset.place);
+      };
+      map.classList.add("filling");
+      const io = new IntersectionObserver((es) => {
+        if (es.some((e) => e.isIntersecting)) { io.disconnect(); step(); timer = setInterval(step, 1000); }
+      }, { threshold: 0.4 });
+      io.observe(map);
+      // if someone starts using the map, stop the run so the two don't fight
+      ["pointerdown", "focusin"].forEach((ev) => map.addEventListener(ev, () => { io.disconnect(); finish(); }, true));
+    }
+  }
+
   // network numbers, from stats.js (generated by update-stats.py)
   const S = window.TN_STATS;
   if (S) {

@@ -393,3 +393,22 @@ html.form-open { overflow: hidden; }
   .event .status .spaces { text-align: left; }
 }
 .next-event .next-when { color: var(--muted); font-size: 1.05rem; margin: 0; }
+
+/* member map (home page) */
+.map-wrap { display: grid; grid-template-columns: 1fr minmax(280px, 460px); gap: 40px; align-items: center; }
+.member-map { width: 100%; height: auto; max-height: 640px; touch-action: manipulation; }
+.m-land { fill: color-mix(in srgb, var(--purple-text) 10%, transparent); stroke: color-mix(in srgb, var(--purple-text) 35%, transparent); stroke-width: 1; }
+.m-dots circle { fill: var(--green); stroke: var(--bg); stroke-width: 2; cursor: pointer; transition: r .15s ease; }
+.m-dots circle:hover, .m-dots circle.active, .m-dots circle:focus-visible { r: 12; outline: none; }
+.m-dots circle:focus { outline: none; }
+.m-dots circle:focus-visible { stroke: var(--purple-text); stroke-width: 3; }
+.map-swap { display: inline-block; color: var(--green); }
+.map-swap.in { animation: swapIn .5s ease both; }
+.member-map.filling .m-dots circle { opacity: .2; transition: opacity .3s ease, r .15s ease; }
+.member-map.filling .m-dots circle.lit { opacity: 1; }
+.m-tip { opacity: 0; pointer-events: none; transition: opacity .15s ease; }
+.m-tip.on { opacity: 1; }
+.m-tip rect { fill: var(--ink); }
+.m-tip text { font: 700 16px/1 var(--f-body); fill: var(--bg); text-anchor: middle; }
+@media (max-width: 800px) { .map-wrap { grid-template-columns: 1fr; } }
+@media (prefers-reduced-motion: reduce) { .m-dots circle, .m-tip { transition: none; } }
