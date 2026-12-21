@@ -74,6 +74,7 @@ window.TN_STATS = {
     "Deloitte",
     "Royal London"
   ],
+  "placeNames": ["Aberdeen", "Arbroath", "Armadale", "Ayr", "Balloch", "Dundee", "Dunfermline", "Edinburgh", "Elgin", "Falkirk", "Glasgow", "Greenock", "Keith", "Livingston", "Perth", "Stirling"],
   "topPlaces": [
     [
       "Glasgow",

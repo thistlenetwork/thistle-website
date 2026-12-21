@@ -86,6 +86,7 @@ SELECT json_build_object(
                    FROM (SELECT to_char(created_at, 'YYYY-MM') AS month, COUNT(*) AS n FROM m GROUP BY 1) g) g2),
   'namedEmployers', (SELECT json_agg(name ORDER BY n DESC, name)
                      FROM (SELECT MIN(company) AS name, COUNT(*) AS n FROM m WHERE company IS NOT NULL GROUP BY LOWER(company) HAVING COUNT(*) >= 2) e),
+  'placeNames', (SELECT json_agg(place ORDER BY place) FROM (SELECT DISTINCT place FROM m WHERE place IS NOT NULL) pn),
   'topPlaces', (SELECT json_agg(json_build_array(place, n) ORDER BY n DESC, place)
                 FROM (SELECT place, COUNT(*) AS n FROM m WHERE place IS NOT NULL GROUP BY place ORDER BY n DESC, place LIMIT 6) t),
   'topProviders', (SELECT json_agg(json_build_array(provider, n) ORDER BY n DESC, provider)
