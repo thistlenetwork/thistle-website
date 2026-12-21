@@ -414,6 +414,10 @@ html.form-open { overflow: hidden; }
 .m-dots circle:hover, .m-dots circle.active, .m-dots circle:focus-visible { r: 12; outline: none; }
 .m-dots circle:focus { outline: none; }
 .m-dots circle:focus-visible { stroke: var(--purple-text); stroke-width: 3; }
+.map-swap { display: inline-block; color: var(--green); }
+.map-swap.in { animation: swapIn .5s ease both; }
+.member-map.filling .m-dots circle { opacity: .2; transition: opacity .3s ease, r .15s ease; }
+.member-map.filling .m-dots circle.lit { opacity: 1; }
 .m-tip { opacity: 0; pointer-events: none; transition: opacity .15s ease; }
 .m-tip.on { opacity: 1; }
 .m-tip rect { fill: var(--ink); }
