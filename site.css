@@ -135,6 +135,13 @@ p { margin: 0; }
 .ticker-track { display: flex; gap: 48px; padding: 14px 0; width: max-content; animation: scroll 40s linear infinite; font: 500 var(--s-1)/1 var(--f-mono); color: var(--purple-text); }
 .ticker-track span::before { content: "✳"; margin-right: 48px; color: var(--green); }
 @keyframes scroll { to { transform: translateX(-50%); } }
+/* when the device asks for less motion the strip stands still, so let people swipe or scroll it to see every employer */
+@media (prefers-reduced-motion: reduce) {
+  .ticker.employers { overflow-x: auto; overscroll-behavior-x: contain; scrollbar-width: thin; scrollbar-color: color-mix(in srgb, var(--purple-text) 35%, transparent) transparent; }
+  .ticker.employers .ticker-track { padding-inline: 24px; }
+  .ticker.employers .dup { display: none; }
+  .ticker.employers .ticker-track span:first-child::before { display: none; }
+}
 
 /* grids & cards */
 .grid { display: grid; gap: 20px; }
