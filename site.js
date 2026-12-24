@@ -345,8 +345,8 @@
 
     // employer strip
     document.querySelectorAll("[data-employers]").forEach((el) => {
-      const items = [`<span class="lead">Our members work at</span>`, ...S.namedEmployers.map((n) => `<span>${esc(n)}</span>`), `<span>and ${nums.moreEmployers} more</span>`];
-      el.innerHTML = items.join("") + items.join("");
+      const items = (dup) => [`<span class="lead${dup}">Our members work at</span>`, ...S.namedEmployers.map((n) => `<span class="${dup}">${esc(n)}</span>`), `<span class="${dup}">and ${nums.moreEmployers} more</span>`].join("");
+      el.innerHTML = items("") + items(" dup"); // second copy makes the loop seamless; hidden when motion is reduced
     });
 
     // cumulative growth chart
